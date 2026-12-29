@@ -55,6 +55,11 @@
   }
   function keyOf(kind, dateStr) { return kind + ':' + dateStr; }
 
+  function sectionHead(num, title) {
+    return '<div class="sec-head"><span class="sec-num">' + num + '</span>' +
+      '<span class="sec-title">' + esc(title) + '</span><span class="sec-line"></span></div>';
+  }
+
   function sessionDone(kind, dateStr) { return !!state.done[keyOf(kind, dateStr)]; }
   function toggleSession(kind, dateStr) {
     var k = keyOf(kind, dateStr);
@@ -139,6 +144,7 @@
       ? 'بيبدأ تقريبًا أول يوليو 2027 — التاريخ تقديري ومش رسمي'
       : 'الموعد التقديري وصل — راجع الإعلان الرسمي';
     el('cdBar').style.width = pct.toFixed(1) + '%';
+    if (el('cdTip')) el('cdTip').style.right = pct.toFixed(1) + '%';
 
     el('stSessions').textContent = totalSessions();
     el('stStreak').textContent = streak();
@@ -150,7 +156,7 @@
     var ds = ymd(new Date());
     var done = sessionDone('fit', ds);
 
-    var html = '' +
+    var html = sectionHead('01', 'جلسة النهاردة') +
       '<div class="today-head">' +
         '<div>' +
           '<div class="today-title">' + esc(day.title) + '</div>' +
@@ -200,7 +206,7 @@
     var now = new Date();
     var weekNo = Math.max(1, Math.floor(daysBetween(startPhase, now) / 7) + 1);
 
-    el('phaseCard').innerHTML = '' +
+    el('phaseCard').innerHTML = sectionHead('01', 'المرحلة الحالية') +
       '<div class="today-head"><div>' +
         '<div class="today-title">' + esc(ph.name) + '</div>' +
         '<div class="item-detail">' + esc(ph.range) + ' · الأسبوع ' + weekNo + '</div>' +
@@ -242,8 +248,7 @@
     el('weekList').innerHTML = html;
 
     var t = weekTotals();
-    el('counterCard').innerHTML = '' +
-      '<div class="today-title" style="margin-bottom:10px">عدّاد الأسبوع</div>' +
+    el('counterCard').innerHTML = sectionHead('02', 'عدّاد الأسبوع') +
       '<div class="stats" style="margin:0">' +
         '<div class="stat"><b>' + t.pushup + '</b><span>ضغط</span></div>' +
         '<div class="stat"><b>' + t.situp + '</b><span>بطن</span></div>' +
@@ -276,9 +281,8 @@
 
   /* ---------------- render: gym ---------------- */
   function renderGym() {
-    el('gymIntro').innerHTML = '' +
-      '<div class="today-title">خطة الجيم</div>' +
-      '<div class="item-detail" style="margin:6px 0 10px">' + esc(A.GYM.startNote) + '</div>' +
+    el('gymIntro').innerHTML = sectionHead('01', 'خطة الجيم') +
+      '<div class="item-detail" style="margin:2px 0 10px">' + esc(A.GYM.startNote) + '</div>' +
       A.GYM.rules.map(function (r) {
         return '<div class="item"><div class="item-detail" style="color:#c9d4e6">• ' + esc(r) + '</div></div>';
       }).join('');
@@ -313,8 +317,8 @@
   /* ---------------- render: day ---------------- */
   function renderDay() {
     var s = state.settings;
-    el('reminderCard').innerHTML = '' +
-      '<div class="toggle"><div><b style="font-size:14.5px">تنبيه التمرين</b>' +
+    el('reminderCard').innerHTML = sectionHead('01', 'تنبيه التمرين') +
+      '<div class="toggle"><div><b style="font-size:14px">التنبيه</b>' +
       '<div class="item-detail">إشعار على الموبايل في الميعاد اللي تختاره.</div></div>' +
       '<button class="switch' + (s.reminder ? ' on' : '') + '" id="swRem" aria-label="تشغيل التنبيه"></button></div>' +
       '<div class="toggle" style="margin-top:8px"><span class="item-detail">الميعاد</span>' +
@@ -376,7 +380,7 @@
       'التطبيق مش بيسحب أخبار لايف من النت. أي خبر جديد بيوصل هنا بتحديث التطبيق، وأهم الأخبار بتيجي كمان على الرسايل.';
 
     el('officialCard').innerHTML = '' +
-      '<div class="today-title" style="margin-bottom:8px">المصادر الرسمية</div>' +
+      sectionHead('02', 'المصادر الرسمية') +
       '<div class="row"><div><b>صفحة كلية الشرطة — وزارة الداخلية</b>' +
       '<span><a href="' + A.ACADEMY.officialPage + '" target="_blank" rel="noopener" style="color:#9fb4d8">moi.gov.eg</a></span></div></div>' +
       '<div class="row"><div><b>اللجنة</b><span>' + A.ACADEMY.phone1 + ' · ' + A.ACADEMY.phone2 + '</span></div></div>' +
@@ -403,13 +407,58 @@
 
   /* ---------------- render: requirements ---------------- */
   function renderReq() {
-    el('reqList').innerHTML = A.REQUIREMENTS.map(function (r) {
-      return '<div class="row"><div><b>' + esc(r.title) + '</b><span>' + esc(r.body) + '</span></div></div>';
+    el('reqList').innerHTML = A.REQUIREMENTS.map(function (r, i) {
+      return '<div class="row"><span class="rnum">' + (i + 1) + '</span><div class="rbody"><b>' + esc(r.title) + '</b><span>' + esc(r.body) + '</span></div></div>';
     }).join('');
-    el('testsList').innerHTML = A.TESTS.map(function (r) {
-      return '<div class="row"><div><b>' + esc(r.title) + '</b><span>' + esc(r.body) + '</span></div></div>';
+    el('testsList').innerHTML = A.TESTS.map(function (r, i) {
+      return '<div class="row"><span class="rnum">' + (i + 1) + '</span><div class="rbody"><b>' + esc(r.title) + '</b><span>' + esc(r.body) + '</span></div></div>';
     }).join('');
-    el('notesList').innerHTML = A.NOTES.map(function (n) { return '<div style="padding:4px 0">• ' + esc(n) + '</div>'; }).join('');
+    el('notesList').innerHTML = A.NOTES.map(function (n) {
+      return '<div style="padding:4px 0">• ' + esc(n) + '</div>';
+    }).join('') +
+      '<div class="sec-title" style="margin:14px 0 6px">مصادر الأرقام</div>' +
+      A.SOURCES.map(function (s) {
+        return '<div style="padding:4px 0"><b style="color:#e8cd7d;font-size:12px">' + esc(s.label) + ':</b> ' +
+          '<a href="' + s.url + '" target="_blank" rel="noopener" style="color:#c9d3e6;font-size:12px">' + esc(s.text) + '</a></div>';
+      }).join('');
+    renderRanks();
+    renderInterview();
+  }
+
+  function renderRanks() {
+    var html = '<div class="item-detail" style="margin-bottom:14px">الترتيب من الأقل للأعلى. المصدر: ' +
+      '<a href="' + A.RANK_SOURCE.url + '" target="_blank" rel="noopener" style="color:#e8cd7d">' +
+      esc(A.RANK_SOURCE.title) + '</a></div>';
+
+    A.RANKS.forEach(function (g) {
+      html += '<div class="rank-group"><h4>' + esc(g.group) + '</h4><div class="rank-list">' +
+        g.items.map(function (r, i) {
+          return '<span class="rank' + (i === g.items.length - 1 ? ' high' : '') + '">' + esc(r) + '</span>';
+        }).join('') + '</div></div>';
+    });
+
+    html += '<div class="rank-notes">' + A.RANK_NOTES.map(function (n) {
+      return '<div>• ' + esc(n) + '</div>';
+    }).join('') + '</div>';
+
+    el('ranksCard').innerHTML = html;
+  }
+
+  function renderInterview() {
+    el('interviewNote').innerHTML = '<b style="color:#f3f1e9">مهم:</b> ' + esc(A.INTERVIEW_NOTE);
+
+    var html = A.INTERVIEW.map(function (g, gi) {
+      return '<div class="card">' + sectionHead('0' + (gi + 1), g.group) +
+        g.items.map(function (q) {
+          return '<div class="item"><div class="item-name" style="font-weight:400;font-size:13.5px">' + esc(q) + '</div></div>';
+        }).join('') + '</div>';
+    }).join('');
+
+    html += '<div class="card note-card"><div class="sec-title" style="margin-bottom:8px">إرشادات</div>' +
+      A.INTERVIEW_TIPS.map(function (t) { return '<div style="padding:3px 0">• ' + esc(t) + '</div>'; }).join('') +
+      '</div>';
+
+    el('interviewList').innerHTML = html;
   }
 
   /* ---------------- nav ---------------- */

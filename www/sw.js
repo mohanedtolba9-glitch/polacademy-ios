@@ -1,12 +1,19 @@
-var CACHE = 'pa-v1';
+var CACHE = 'pa-v2';
 var ASSETS = [
   './',
   'index.html',
   'styles.css',
+  'fonts.css',
   'app.js',
   'data.js',
   'news.json',
   'manifest.webmanifest',
+  'fonts/cairo-arabic-400.woff2',
+  'fonts/cairo-arabic-600.woff2',
+  'fonts/cairo-arabic-800.woff2',
+  'fonts/cairo-latin-400.woff2',
+  'fonts/cairo-latin-600.woff2',
+  'fonts/cairo-latin-800.woff2',
   'icons/icon-180.png',
   'icons/icon-192.png',
   'icons/icon-512.png'

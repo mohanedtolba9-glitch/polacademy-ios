@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>كلية الشرطة — خطتي</title>
-<meta name="description" content="تطبيق شخصي للاستعداد لكلية الشرطة: خطة لياقة، جيم، تنظيم اليوم، وأخبار الأكاديمية.">
-<meta name="theme-color" content="#0a0f1a">
+<meta name="description" content="تطبيق شخصي للاستعداد لكلية الشرطة: خطة لياقة، جيم، تنظيم اليوم، الرتب، وأخبار الأكاديمية.">
+<meta name="theme-color" content="#080d17">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,6 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,9 +21,17 @@
 <header class="topbar">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2l7 3v6c0 4.4-3 8.3-7 9-4-0.7-7-4.6-7-9V5l7-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 8.2l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 40 44" fill="none">
+        <path d="M20 2.2l15.5 5.6v13.4c0 9.2-6.4 17.3-15.5 20.2C10.9 38.5 4.5 30.4 4.5 21.2V7.8L20 2.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M20 6.6l11.6 4.2v10.4c0 7-4.8 13.2-11.6 15.6C13.2 34.4 8.4 28.2 8.4 21.2V10.8L20 6.6z" stroke="currentColor" stroke-width=".7" opacity=".45" stroke-linejoin="round"/>
+        <path d="M20 13.4l1.9 4 4.4.55-3.25 3.05.85 4.4L20 23.3l-3.9 2.1.85-4.4-3.25-3.05 4.4-.55z" fill="currentColor"/>
+        <circle cx="20" cy="30.6" r="1.1" fill="currentColor" opacity=".8"/>
+      </svg>
     </span>
-    <span class="brand-text">خطتي لكلية الشرطة</span>
+    <span class="brand-text">
+      <b>كلية الشرطة</b>
+      <small>خطة الاستعداد</small>
+    </span>
   </div>
   <div class="topbar-meta" id="topMeta"></div>
 </header>
@@ -32,10 +41,20 @@
   <!-- الرئيسية -->
   <section class="view is-active" id="v-home">
     <div class="card hero">
-      <div class="hero-label">باب التقديم — تقديري</div>
-      <div class="hero-count"><span id="cdDays">—</span><small>يوم</small></div>
+      <div class="hero-top">
+        <div>
+          <div class="hero-label">باب التقديم — تقديري</div>
+          <div class="hero-count"><span id="cdDays">—</span><small>يوم</small></div>
+        </div>
+        <span class="hero-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 44" fill="none">
+            <path d="M20 2.2l15.5 5.6v13.4c0 9.2-6.4 17.3-15.5 20.2C10.9 38.5 4.5 30.4 4.5 21.2V7.8L20 2.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M20 12.6l1.7 3.5 3.8.5-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.5z" fill="currentColor" opacity=".85"/>
+          </svg>
+        </span>
+      </div>
       <div class="hero-sub" id="cdSub">بيبدأ تقريبًا أول يوليو 2027</div>
-      <div class="bar"><i id="cdBar"></i></div>
+      <div class="bar"><i id="cdBar"></i><b class="tip" id="cdTip">★</b></div>
     </div>
 
     <div class="card" id="todayCard"></div>
@@ -49,7 +68,7 @@
     <div class="card quote"><p id="motivation">—</p></div>
 
     <button class="card linkcard" data-go="req">
-      <span>الشروط والمتطلبات والاختبارات</span>
+      <span class="l"><span class="sec-num">03</span> دليل كلية الشرطة — الشروط والرتب والأسئلة</span>
       <span class="chev">‹</span>
     </button>
     <div class="footer-note">تطبيق شخصي للاستعداد، مش تابع لأكاديمية الشرطة.<br>مفيش تتبع، ومفيش أي بيانات بتتبعت لأي مكان.</div>
@@ -60,10 +79,7 @@
     <div class="card" id="phaseCard"></div>
     <div id="weekList" class="week"></div>
     <div class="card" id="counterCard"></div>
-  </section>
-
-  <!-- الجيم -->
-  <section class="view" id="v-gym">
+    <h2 class="section-title">خطة الجيم</h2>
     <div class="card" id="gymIntro"></div>
     <div id="gymDays"></div>
   </section>
@@ -74,21 +90,29 @@
     <div class="timeline" id="timeline"></div>
   </section>
 
-  <!-- الأخبار -->
-  <section class="view" id="v-news">
-    <div class="card note-card" id="newsNote"></div>
-    <div id="newsList"></div>
-    <div class="card" id="officialCard"></div>
-  </section>
-
-  <!-- الشروط -->
+  <!-- الدليل -->
   <section class="view" id="v-req">
     <h2 class="section-title">الشروط</h2>
     <div class="card" id="reqList"></div>
     <h2 class="section-title">الاختبارات</h2>
     <div class="card" id="testsList"></div>
+
+    <h2 class="section-title">الرتب</h2>
+    <div class="card" id="ranksCard"></div>
+
+    <h2 class="section-title">أسئلة كشف الهيئة والسمات</h2>
+    <div class="card note-card" id="interviewNote"></div>
+    <div id="interviewList"></div>
+
     <div class="card note-card" id="notesList"></div>
-    <button class="card linkcard" data-go="home"><span>رجوع</span><span class="chev">›</span></button>
+    <button class="card linkcard" data-go="home"><span class="l">رجوع للرئيسية</span><span class="chev">›</span></button>
+  </section>
+
+  <!-- الأخبار -->
+  <section class="view" id="v-news">
+    <div class="card note-card" id="newsNote"></div>
+    <div id="newsList"></div>
+    <div class="card" id="officialCard"></div>
   </section>
 
 </main>
@@ -102,13 +126,13 @@
     <svg viewBox="0 0 24 24"><path d="M4 14c2-6 6-9 8-9s6 3 8 9M4 14l3 2m13-2l-3 2M8 18h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span>اللياقة</span>
   </button>
-  <button class="tab" data-view="gym">
-    <svg viewBox="0 0 24 24"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    <span>الجيم</span>
-  </button>
   <button class="tab" data-view="day">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     <span>يومي</span>
+  </button>
+  <button class="tab" data-view="req">
+    <svg viewBox="0 0 24 24"><path d="M12 3.2l7.4 2.7v6.3c0 4.4-3 8.2-7.4 9.6-4.4-1.4-7.4-5.2-7.4-9.6V5.9L12 3.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 8.6l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="currentColor"/></svg>
+    <span>الدليل</span>
   </button>
   <button class="tab" data-view="news">
     <svg viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 8h7M8 12h7M8 16h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
