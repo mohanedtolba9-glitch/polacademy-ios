@@ -445,3 +445,141 @@ body{font-size:16px;line-height:1.72;--muted:#9aa7bd}
 }
 .netbar.show{transform:translate3d(-50%,0,0);opacity:1}
 @media (prefers-reduced-motion: reduce){.netbar{transition:none}}
+
+/* ================= رسومات التمارين المتحركة ================= */
+.an-svg{display:block;width:100%;height:100%;color:#e8cd7d;overflow:visible}
+.an-ground{stroke:currentColor}
+.an-arrow{opacity:.75;animation:anArrow 1.6s ease-in-out infinite}
+@keyframes anArrow{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:.9;transform:translateY(-3px)}}
+
+.an-pushup .an-body{animation:anPush 2.4s ease-in-out infinite}
+.an-pushup .an-arm{transform-box:view-box;transform-origin:70px 81px;animation:anPushArm 2.4s ease-in-out infinite}
+@keyframes anPush{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes anPushArm{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.6)}}
+
+.an-situp .an-torso{transform-box:view-box;transform-origin:48px 76px;animation:anSit 2.8s ease-in-out infinite}
+@keyframes anSit{0%,10%{transform:rotate(0)}45%,65%{transform:rotate(-62deg)}92%,100%{transform:rotate(0)}}
+
+.an-pullup .an-body{animation:anPull 2.6s ease-in-out infinite}
+.an-pullup .an-arm{transform-box:view-box;transform-origin:50px 18px;animation:anPullArm 2.6s ease-in-out infinite}
+@keyframes anPull{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes anPullArm{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.7)}}
+
+.an-squat .an-fig{animation:anSquat 2.6s ease-in-out infinite}
+@keyframes anSquat{0%,100%{transform:translateY(0)}50%{transform:translateY(11px)}}
+
+.an-plank .an-fig{animation:anPlank 3.2s ease-in-out infinite}
+@keyframes anPlank{0%,100%{transform:translateY(0)}50%{transform:translateY(2.6px)}}
+
+.an-run .an-leg,.an-run .an-arm{transform-box:view-box}
+.an-run .an-leg-a{transform-origin:50px 58px;animation:anLegA .9s ease-in-out infinite alternate}
+.an-run .an-leg-b{transform-origin:50px 58px;animation:anLegB .9s ease-in-out infinite alternate}
+.an-run .an-arm-a{transform-origin:53px 38px;animation:anLegB .9s ease-in-out infinite alternate}
+.an-run .an-arm-b{transform-origin:53px 38px;animation:anLegA .9s ease-in-out infinite alternate}
+@keyframes anLegA{from{transform:rotate(-24deg)}to{transform:rotate(22deg)}}
+@keyframes anLegB{from{transform:rotate(22deg)}to{transform:rotate(-24deg)}}
+
+.an-jump .an-fig{animation:anJump 1.9s cubic-bezier(.3,.7,.4,1) infinite}
+@keyframes anJump{0%,100%{transform:translateY(0) scaleY(1)}20%{transform:translateY(2px) scaleY(.94)}55%{transform:translateY(-17px) scaleY(1.02)}80%{transform:translateY(0) scaleY(.97)}}
+
+.an-stretch .an-torso{transform-box:view-box;transform-origin:50px 58px;animation:anStretch 3.2s ease-in-out infinite}
+@keyframes anStretch{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+
+@media (prefers-reduced-motion: reduce){
+  .an-svg *{animation:none !important}
+}
+
+/* ================= مكوّنات الرئيسية الجديدة ================= */
+.jr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.jr-cell{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.jr-cell b{display:block;font-size:24px;font-weight:800;color:#eaf0fa;font-variant-numeric:tabular-nums}
+.jr-cell b small{font-size:13px;color:#c9a227}
+.jr-cell span{font-size:10.5px;color:var(--muted)}
+.jr-cell.hot{border-color:rgba(201,162,39,.45);background:rgba(201,162,39,.07)}
+.jr-cell.hot b{color:#e8cd7d}
+.bar.gold i{background:linear-gradient(90deg,#a9861c,#e8cd7d)}
+
+.ex-item{align-items:center;gap:10px}
+.ex-anim{width:52px;height:52px;flex:0 0 52px;border-radius:13px;display:grid;place-items:center;
+  padding:7px;background:rgba(201,162,39,.07);border:1px solid rgba(201,162,39,.16)}
+.ex-anim.sm{width:44px;height:44px;flex-basis:44px;padding:5px}
+
+.home-actions{display:grid;gap:8px;margin-top:12px}
+.pl-start{background:linear-gradient(135deg,#c9a227,#e8cd7d);color:#111a2b;font-weight:800;border:0}
+.day-actions{margin-top:10px}
+
+.prow{margin-bottom:12px}
+.prow-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:#c9d4e6;margin-bottom:5px}
+.prow-top b{font-size:15px;color:#eaf0fa;font-variant-numeric:tabular-nums}
+.prow-top b small{font-size:11px;color:#8f9cb5;font-weight:600}
+.prow-foot{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:10.5px;color:#8f9cb5}
+.cmp.up{color:#5fbf8a}
+.cmp.down{color:#e08b7a}
+.cmp.flat{color:#8f9cb5}
+
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.badge{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(255,255,255,.02);opacity:.55}
+.badge.on{opacity:1;border-color:rgba(201,162,39,.42);background:rgba(201,162,39,.07)}
+.badge-ic{width:26px;height:26px;color:#8f9cb5;margin-bottom:4px}
+.badge.on .badge-ic{color:#e8cd7d}
+.badge-ic svg{width:100%;height:100%}
+.badge b{font-size:12.5px}
+.badge small{font-size:10px;color:var(--muted)}
+
+/* ================= مشغّل التمرين ================= */
+.player{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;
+  background:linear-gradient(180deg,#0a1020,#070b14 60%);color:#eaf0fa;
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;
+  -webkit-overflow-scrolling:touch}
+.player.open{display:flex}
+body.player-open{overflow:hidden}
+.pl-top{display:flex;align-items:center;gap:10px}
+.pl-x{width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:rgba(255,255,255,.06);
+  border:1px solid var(--line);color:#eaf0fa;font-size:14px;line-height:1}
+.pl-head-text{flex:1;display:flex;flex-direction:column;min-width:0}
+.pl-head-text b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-head-text small{font-size:11px;color:var(--muted)}
+.pl-timer{font-variant-numeric:tabular-nums;color:#c9a227;font-weight:700;font-size:13px}
+.pl-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);margin:12px 0 2px;overflow:hidden}
+.pl-bar i{display:block;height:100%;background:linear-gradient(90deg,#a9861c,#e8cd7d);transition:width .3s ease}
+.pl-stage{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:6px;text-align:center}
+.pl-anim{width:190px;height:190px;max-width:60vw;max-height:60vw;color:#e8cd7d}
+.pl-name{font-size:19px;font-weight:800;margin-top:4px}
+.pl-detail{color:var(--muted);font-size:12.5px;max-width:280px}
+.pl-mid{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0 4px}
+.pl-num{font-size:62px;font-weight:800;line-height:1;color:#e8cd7d;font-variant-numeric:tabular-nums}
+.pl-unit{font-size:11.5px;color:var(--muted)}
+.pl-sets{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--muted);margin-top:6px}
+.pl-dots{display:flex;gap:5px}
+.pl-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.16)}
+.pl-dots i.now{background:#e8cd7d}
+.pl-dots i.on{background:#3f7d5a}
+.pl-actions{display:grid;gap:8px;margin-top:12px}
+.pl-actions .btn{padding:14px}
+.pl-sub{padding:11px !important}
+.pl-rest{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pl-rest-num{font-size:76px;font-weight:800;color:#e8cd7d;font-variant-numeric:tabular-nums;line-height:1}
+.pl-rest-label{font-size:14px;color:#c9d4e6;letter-spacing:2px}
+.pl-rest-next{font-size:12px;color:var(--muted);margin-bottom:14px}
+.pl-done{margin:auto;width:100%;text-align:center;display:flex;flex-direction:column;gap:6px}
+.pl-check{width:64px;height:64px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;
+  font-size:30px;color:#111a2b;background:linear-gradient(135deg,#c9a227,#e8cd7d)}
+.pl-done h2{font-size:20px;margin:0 0 10px}
+.pl-sum{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;text-align:right}
+.pl-sum-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#c9d4e6;
+  padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03)}
+.pl-sum-row b{color:#e8cd7d}
+.pl-done .pl-main{margin-top:14px}
+
+/* شرح التمرين داخل المشغّل */
+.pl-guide{margin-top:12px;width:100%;max-width:340px;text-align:right;border-top:1px solid var(--line);padding-top:10px}
+.pl-guide summary{cursor:pointer;font-size:12.5px;color:#c9a227;font-weight:700;list-style:none;padding:6px 0}
+.pl-guide summary::-webkit-details-marker{display:none}
+.pl-guide summary::after{content:' \25BE';font-size:10px}
+.pl-guide[open] summary::after{content:' \25B4'}
+.pl-g-steps{margin:8px 0 6px;padding-inline-start:18px;font-size:12px;color:#c9d4e6;line-height:1.75}
+.pl-g-block{margin-top:9px;font-size:11.5px;color:#9fb0c9}
+.pl-g-block b{display:block;color:#e8cd7d;font-size:11.5px;margin-bottom:3px}
+.pl-g-block ul{margin:0;padding-inline-start:18px;line-height:1.65}
+.pl-g-note{margin-top:10px;font-size:10.5px;color:#7d8aa2;line-height:1.6}

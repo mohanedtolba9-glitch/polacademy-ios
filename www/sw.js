@@ -1,5 +1,5 @@
-var V = '2026-12-29.9';           // bump together with PA.VERSION.build
-var CACHE = 'pa-v9';
+var V = '2026-12-29.15';           // bump together with PA.VERSION.build
+var CACHE = 'pa-v15';
 
 var CORE = [
   './',
@@ -19,7 +19,9 @@ var CORE = [
 ];
 
 // Versioned assets: the URL changes on every build, so a stale copy can never be served.
-var VERSIONED = ['styles.css', 'fonts.css', 'app.js', 'data.js'];
+var VERSIONED = ['styles.css', 'fonts.css', 'exercises.js', 'data.js',
+  'js/anim.js', 'js/ui.js', 'js/core.js', 'js/home.js', 'js/fit.js', 'js/guide.js',
+  'js/news.js', 'js/about.js', 'js/player.js', 'js/app.js'];
 var ASSETS = CORE.concat(VERSIONED.map(function (f) { return f + '?v=' + V; }));
 
 // Data that must always come from the network first, with the cache as the offline fallback.
@@ -53,6 +55,13 @@ function isNetFirst(url) {
   return NET_FIRST.indexOf(baseName(url)) !== -1;
 }
 
+function cacheable(req, res) {
+  if (req.mode === 'navigate') return true;
+  var ct = (res.headers.get('content-type') || '').toLowerCase();
+  if (ct.indexOf('text/html') !== -1) return false;   // صفحة 404/fallback مش أصل
+  return true;
+}
+
 function cacheMatch(req) {
   return caches.match(req, { ignoreSearch: true });
 }
@@ -68,7 +77,7 @@ self.addEventListener('fetch', function (e) {
   if (req.mode === 'navigate' || isNetFirst(url)) {
     e.respondWith(
       fetch(req, { cache: 'no-store' }).then(function (res) {
-        if (res && res.ok) {
+        if (res && res.ok && cacheable(req, res)) {
           var copy = res.clone();
           var key = req.mode === 'navigate' ? 'index.html' : req;
           caches.open(CACHE).then(function (c) { c.put(key, copy); }).catch(function () {});
@@ -97,12 +106,12 @@ self.addEventListener('fetch', function (e) {
     caches.match(req).then(function (hit) {
       if (hit) {
         fetch(req).then(function (res) {
-          if (res && res.ok) caches.open(CACHE).then(function (c) { c.put(req, res.clone()); }).catch(function () {});
+          if (res && res.ok && cacheable(req, res)) caches.open(CACHE).then(function (c) { c.put(req, res.clone()); }).catch(function () {});
         }).catch(function () {});
         return hit;
       }
       return fetch(req).then(function (res) {
-        if (res && res.ok) {
+        if (res && res.ok && cacheable(req, res)) {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
         }
