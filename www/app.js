@@ -506,8 +506,12 @@
 
       Promise.resolve()
         .then(function () {
-          return fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
-            .then(function (r) { return r.json(); })
+          return fetch('data.js?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.text(); })
+            .then(function (txt) {
+              var m = txt.match(/build:\s*'([^']+)'/);
+              return m ? { build: m[1] } : null;
+            })
             .catch(function () { return null; });
         })
         .then(function (remote) {
