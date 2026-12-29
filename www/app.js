@@ -55,6 +55,28 @@
   }
   function keyOf(kind, dateStr) { return kind + ':' + dateStr; }
 
+  function prefersReduced() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function animateNum(node, to) {
+    if (!node) return;
+    var from = parseInt(node.getAttribute('data-v') || '0', 10);
+    if (isNaN(from)) from = 0;
+    node.setAttribute('data-v', to);
+    if (from === to || prefersReduced()) { node.textContent = to; return; }
+    var start = 0;
+    var dur = 620;
+    function ease(k) { return 1 - Math.pow(1 - k, 3); }
+    function step(t) {
+      if (!start) start = t;
+      var k = Math.min(1, (t - start) / dur);
+      node.textContent = Math.round(from + (to - from) * ease(k));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
   function sectionHead(num, title) {
     return '<div class="sec-head"><span class="sec-num">' + num + '</span>' +
       '<span class="sec-title">' + esc(title) + '</span><span class="sec-line"></span></div>';
@@ -72,12 +94,16 @@
     if (!state.counts[dateStr]) state.counts[dateStr] = {};
     return state.counts[dateStr];
   }
+  var lastBump = null;
+
   function bumpCount(dateStr, key, dir) {
     var c = countsFor(dateStr);
     var step = STEP[key] || 1;
     c[key] = Math.max(0, (c[key] || 0) + dir * step);
     save();
+    lastBump = dateStr + '|' + key;
     renderAll();
+    lastBump = null;
   }
 
   function totalSessions() {
@@ -146,9 +172,9 @@
     el('cdBar').style.width = pct.toFixed(1) + '%';
     if (el('cdTip')) el('cdTip').style.right = pct.toFixed(1) + '%';
 
-    el('stSessions').textContent = totalSessions();
-    el('stStreak').textContent = streak();
-    el('stWeek').textContent = sessionsThisWeek();
+    animateNum(el('stSessions'), totalSessions());
+    animateNum(el('stStreak'), streak());
+    animateNum(el('stWeek'), sessionsThisWeek());
 
     var idx = todayIdx();
     var ph = currentPhase();
@@ -183,6 +209,16 @@
     el('todayCard').innerHTML = html;
     var b = el('homeDone');
     if (b) b.onclick = function () { toggleSession('fit', ds); };
+
+    var heroEl = document.querySelector('.hero');
+    if (heroEl && !prefersReduced() && !heroEl.dataset.animated) {
+      heroEl.dataset.animated = '1';
+      heroEl.animate(
+        [{ opacity: 0, transform: 'translate3d(0,18px,0) scale(.97)' },
+         { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }],
+        { duration: 520, easing: 'cubic-bezier(.16,.84,.24,1)' }
+      );
+    }
 
     var mi = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000) % A.MOTIVATION.length;
     el('motivation').textContent = A.MOTIVATION[mi];
@@ -225,7 +261,7 @@
         '<div class="day-head">' +
           '<span class="day-name">' + A.DAYS[i] + '</span>' +
           '<span class="day-title">' + esc(day.title) + (day.minutes ? ' · ' + day.minutes + 'د' : '') + '</span>' +
-          '<button class="check' + (done ? ' on' : '') + '" data-check="' + dateStr + '" aria-label="خلصت">✓</button>' +
+          '<button class="check' + (done ? ' on' : '') + '" data-check="' + dateStr + '" aria-label="خلصت"></button>' +
         '</div>' +
         '<div class="day-body">' +
           (day.items.length ? day.items.map(function (it) {
@@ -233,9 +269,10 @@
             if (it.key) {
               var c = state.counts[dateStr] || {};
               var v = c[it.key] || 0;
+              var bumpCls = (lastBump === dateStr + '|' + it.key) ? ' bump' : '';
               val = '<div class="stepper">' +
                 '<button data-bump="' + it.key + '" data-date="' + dateStr + '" data-dir="-1">−</button>' +
-                '<span class="val' + (v ? ' has' : '') + '">' + v + (it.target ? '<small style="color:#8f9cb5">/' + it.target + '</small>' : '') + '</span>' +
+                '<span class="val' + (v ? ' has' : '') + bumpCls + '">' + v + (it.target ? '<small style="color:#8f9cb5">/' + it.target + '</small>' : '') + '</span>' +
                 '<button data-bump="' + it.key + '" data-date="' + dateStr + '" data-dir="1">+</button>' +
               '</div>';
             }
@@ -298,7 +335,7 @@
           var on = !!state.gym[id];
           return '<div class="item"><div><div class="item-name">' + esc(it.name) + '</div>' +
             '<div class="item-detail">' + esc(it.detail) + '</div></div>' +
-            '<button class="check' + (on ? ' on' : '') + '" data-gym="' + id + '" aria-label="خلصت">✓</button></div>';
+            '<button class="check' + (on ? ' on' : '') + '" data-gym="' + id + '" aria-label="خلصت"></button></div>';
         }).join('') +
         '</div></div>';
     });
@@ -390,7 +427,12 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         var items = (data && data.items) || [];
-        if (!items.length) { el('newsList').innerHTML = '<div class="card note-card">مفيش أخبار متسجلة لحد دلوقتي.</div>'; return; }
+        if (!items.length) {
+          el('newsList').innerHTML = '<div class="card empty">' +
+            '<svg viewBox="0 0 40 44" fill="none"><path d="M20 2.2l15.5 5.6v13.4c0 9.2-6.4 17.3-15.5 20.2C10.9 38.5 4.5 30.4 4.5 21.2V7.8L20 2.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 13.4l1.9 4 4.4.55-3.25 3.05.85 4.4L20 23.3l-3.9 2.1.85-4.4-3.25-3.05 4.4-.55z" fill="currentColor"/></svg>' +
+            '<b>مفيش أخبار جديدة</b><span>أول ما يطلع إعلان رسمي، هيوصل هنا وهتلاقيه على الرسايل كمان.</span></div>';
+          return;
+        }
         el('newsList').innerHTML = '<div class="card">' + items.map(function (n) {
           return '<div class="news-item">' +
             '<div class="news-date">' + esc(n.date) + '</div>' +
@@ -462,16 +504,29 @@
   }
 
   /* ---------------- nav ---------------- */
+  var ORDER = ['home', 'fit', 'day', 'req', 'news'];
+  var currentView = 'home';
+
   function go(view) {
-    document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('is-active'); });
+    if (view === currentView) { window.scrollTo({ top: 0, behavior: prefersReduced() ? 'auto' : 'smooth' }); return; }
+    var fromIdx = ORDER.indexOf(currentView);
+    var toIdx = ORDER.indexOf(view);
+
+    document.querySelectorAll('.view').forEach(function (v) {
+      v.classList.remove('is-active', 'enter-left', 'enter-right');
+    });
     var v = el('v-' + view);
-    if (v) v.classList.add('is-active');
+    if (v) {
+      v.classList.add('is-active');
+      v.classList.add(toIdx >= fromIdx ? 'enter-left' : 'enter-right');
+      setTimeout(function () { v.classList.remove('enter-left', 'enter-right'); }, 260);
+    }
+    currentView = view;
+
     document.querySelectorAll('.tab').forEach(function (t) {
       t.classList.toggle('is-active', t.getAttribute('data-view') === view);
     });
     window.scrollTo(0, 0);
-    var tabbar = el('tabbar');
-    tabbar.style.display = (view === 'req') ? 'none' : 'flex';
   }
 
   document.querySelectorAll('.tab').forEach(function (t) {
@@ -563,6 +618,38 @@
     renderFit();
   }
 
+  function attachRipple() {
+    document.addEventListener('pointerdown', function (e) {
+      if (prefersReduced()) return;
+      var t = e.target.closest ? e.target.closest('.btn, .linkcard, .stepper button') : null;
+      if (!t) return;
+      var r = t.getBoundingClientRect();
+      var size = Math.max(r.width, r.height) * 1.7;
+      var s = document.createElement('span');
+      s.className = 'ripple';
+      s.style.width = s.style.height = size + 'px';
+      s.style.left = (e.clientX - r.left - size / 2) + 'px';
+      s.style.top = (e.clientY - r.top - size / 2) + 'px';
+      t.appendChild(s);
+      setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 500);
+    }, { passive: true });
+  }
+
+  function attachParallax() {
+    var heroEl = document.querySelector('.hero');
+    if (!heroEl) return;
+    var pending = false;
+    window.addEventListener('scroll', function () {
+      if (prefersReduced() || currentView !== 'home' || pending) return;
+      pending = true;
+      requestAnimationFrame(function () {
+        pending = false;
+        var y = Math.min(window.scrollY || 0, 260);
+        heroEl.style.transform = 'translate3d(0,' + (y * 0.14).toFixed(1) + 'px,0)';
+      });
+    }, { passive: true });
+  }
+
   load();
   renderAll();
   renderGym();
@@ -571,6 +658,8 @@
   renderReq();
   scheduleReminder();
   initUpdate();
+  attachRipple();
+  attachParallax();
 
   var now = new Date();
   el('topMeta').textContent = A.DAYS[todayIdx()] + ' ' + now.getDate() + '/' + (now.getMonth() + 1);

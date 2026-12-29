@@ -12,11 +12,40 @@
 <meta name="apple-mobile-web-app-title" content="كلية الشرطة">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
+<style>
+.splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+  background:radial-gradient(120% 60% at 50% 40%,#0e1830,#070b14 70%);
+  animation:splashOut .3s ease .45s forwards;pointer-events:none}
+.splash-inner{display:grid;justify-items:center}
+.splash svg{width:88px;height:96px;color:#c9a227;overflow:visible;display:block}
+.splash .sh{stroke-dasharray:130;stroke-dashoffset:130;animation:splashDraw .42s cubic-bezier(.22,.68,.28,1) forwards}
+.splash .st{opacity:0;transform:scale(.55);transform-origin:50% 45%;animation:splashPop .24s cubic-bezier(.2,.8,.3,1.25) .26s forwards}
+.splash-name{margin-top:14px;font-weight:800;font-size:15px;letter-spacing:3px;color:#e8cd7d;
+  opacity:0;animation:splashIn .26s ease .22s forwards;text-align:center}
+@keyframes splashDraw{to{stroke-dashoffset:0}}
+@keyframes splashPop{to{opacity:1;transform:scale(1)}}
+@keyframes splashIn{to{opacity:1}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion: reduce){.splash{display:none}}
+</style>
 </head>
 <body>
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <svg viewBox="0 0 40 44" fill="none">
+      <path class="sh" d="M20 2.2l15.5 5.6v13.4c0 9.2-6.4 17.3-15.5 20.2C10.9 38.5 4.5 30.4 4.5 21.2V7.8L20 2.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path class="st" d="M20 13.4l1.9 4 4.4.55-3.25 3.05.85 4.4L20 23.3l-3.9 2.1.85-4.4-3.25-3.05 4.4-.55z" fill="currentColor"/>
+    </svg>
+    <div class="splash-name">كلية الشرطة</div>
+  </div>
+</div>
+<script>setTimeout(function(){var e=document.getElementById('splash');if(e&&e.parentNode)e.parentNode.removeChild(e);},950);</script>
+
 
 <header class="topbar">
   <div class="brand">
