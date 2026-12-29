@@ -1,4 +1,4 @@
-var CACHE = 'pa-v4';
+var CACHE = 'pa-v5';
 var ASSETS = [
   './',
   'index.html',
