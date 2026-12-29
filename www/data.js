@@ -344,4 +344,4 @@ PA.SOURCES = [
 ];
 
 /* نسخة التطبيق — بتتغير مع كل تحديث */
-PA.VERSION = { version: '1.1.0', build: '2026-12-29.7' };
+PA.VERSION = { version: '1.1.0', build: '2026-12-29.9' };

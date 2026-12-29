@@ -430,3 +430,18 @@ body{font-size:16px;line-height:1.72;--muted:#9aa7bd}
   .bar::after{display:none}
   .hero{transform:none !important}
 }
+
+/* offline notice */
+.netbar{
+  position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));
+  transform:translate3d(-50%,140%,0);
+  z-index:60;max-width:calc(100% - 32px);
+  padding:7px 14px;border-radius:999px;
+  background:rgba(20,30,50,.96);border:1px solid rgba(201,162,39,.45);
+  color:#e8cd7d;font-size:12px;font-weight:600;line-height:1.5;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+  opacity:0;pointer-events:none;
+  transition:transform .26s cubic-bezier(.22,.68,.28,1),opacity .26s ease;
+}
+.netbar.show{transform:translate3d(-50%,0,0);opacity:1}
+@media (prefers-reduced-motion: reduce){.netbar{transition:none}}

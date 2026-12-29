@@ -413,8 +413,8 @@
 
   /* ---------------- render: news ---------------- */
   function renderNews() {
-    el('newsNote').innerHTML = '<b style="color:#eaf0fa">الأخبار هنا محفوظة جوه التطبيق.</b><br>' +
-      'التطبيق مش بيسحب أخبار لايف من النت. أي خبر جديد بيوصل هنا بتحديث التطبيق، وأهم الأخبار بتيجي كمان على الرسايل.';
+    el('newsNote').innerHTML = '<b style="color:#eaf0fa">الأخبار بتتحدّث من النت.</b><br>' +
+      'كل مرة تفتح التطبيق وهو متوصل بالنت، بيجيب آخر الأخبار. لو النت قطع، بتشوف آخر نسخة محفوظة.';
 
     el('officialCard').innerHTML = '' +
       sectionHead('02', 'المصادر الرسمية') +
@@ -423,6 +423,10 @@
       '<div class="row"><div><b>اللجنة</b><span>' + A.ACADEMY.phone1 + ' · ' + A.ACADEMY.phone2 + '</span></div></div>' +
       '<div class="row"><div><b>إيميل</b><span>' + A.ACADEMY.email + '</span></div></div>';
 
+    refreshNews();
+  }
+
+  function refreshNews() {
     fetch('news.json', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (data) {
@@ -443,7 +447,8 @@
         }).join('') + '</div>';
       })
       .catch(function () {
-        el('newsList').innerHTML = '<div class="card note-card">مش قادر أقرا الأخبار دلوقتي. جرّب تفتح التطبيق تاني.</div>';
+        setNetBar(true);
+        el('newsList').innerHTML = '<div class="card note-card">مفيش نت دلوقتي — دي آخر نسخة محفوظة من الأخبار. أول ما النت يرجع، الأخبار هتتحدث لوحدها.</div>';
       });
   }
 
@@ -650,8 +655,22 @@
     }, { passive: true });
   }
 
+  /* ---------------- offline notice ---------------- */
+  function setNetBar(offline) {
+    var bar = el('netbar');
+    if (!bar) return;
+    if (offline) bar.classList.add('show');
+    else bar.classList.remove('show');
+  }
+  function initNetBar() {
+    window.addEventListener('offline', function () { setNetBar(true); });
+    window.addEventListener('online', function () { setNetBar(false); refreshNews(); });
+    if (navigator.onLine === false) setNetBar(true);
+  }
+
   load();
   renderAll();
+  initNetBar();
   renderGym();
   renderDay();
   renderNews();
