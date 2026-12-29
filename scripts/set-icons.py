@@ -17,8 +17,10 @@ for img in contents.get('images', []):
     fn = img.get('filename')
     if not fn:
         continue
-    size = float(img['size'].split('x')[0])
-    scale = int(img['scale'].rstrip('x'))
+    size_field = img.get('size', '1024x1024')
+    size = float(size_field.split('x')[0])
+    scale_field = img.get('scale', '1x')
+    scale = int(str(scale_field).rstrip('x'))
     px = int(round(size * scale))
     out = os.path.join(DIR, fn)
     subprocess.run(['sips', '-z', str(px), str(px), BASE, '--out', out],
