@@ -371,7 +371,6 @@
         new Notification('تمرين النهاردة', { body: body });
       }
       scheduleReminder();
-  initUpdate();
     }, ms);
   }
 
@@ -571,6 +570,7 @@
   renderNews();
   renderReq();
   scheduleReminder();
+  initUpdate();
 
   var now = new Date();
   el('topMeta').textContent = A.DAYS[todayIdx()] + ' ' + now.getDate() + '/' + (now.getMonth() + 1);
