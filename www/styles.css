@@ -275,3 +275,7 @@ main{padding:var(--pad);max-width:640px;margin:0 auto}
 .rank.high{border-color:rgba(201,162,39,.5);color:var(--gold-lite);background:rgba(201,162,39,.12);font-weight:700}
 .rank-notes{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line-soft);padding-top:10px;margin-top:4px}
 .rank-notes div{padding:2px 0}
+
+/* ---------- تحديث التطبيق ---------- */
+.upd-card .btn{padding:9px 16px;font-size:13px}
+.upd-card .item-detail{transition:color .2s}

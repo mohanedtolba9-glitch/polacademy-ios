@@ -1,4 +1,4 @@
-var CACHE = 'pa-v2';
+var CACHE = 'pa-v3';
 var ASSETS = [
   './',
   'index.html',
@@ -8,6 +8,7 @@ var ASSETS = [
   'data.js',
   'news.json',
   'manifest.webmanifest',
+  'version.json',
   'fonts/cairo-arabic-400.woff2',
   'fonts/cairo-arabic-600.woff2',
   'fonts/cairo-arabic-800.woff2',
@@ -44,6 +45,7 @@ self.addEventListener('fetch', function (e) {
 
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.slice(-12) === 'version.json') return;
 
   if (req.mode === 'navigate') {
     e.respondWith(
@@ -73,4 +75,8 @@ self.addEventListener('fetch', function (e) {
       }).catch(function () { return hit; });
     })
   );
+});
+
+self.addEventListener('message', function (e) {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });

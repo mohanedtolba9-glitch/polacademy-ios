@@ -342,3 +342,6 @@ PA.SOURCES = [
   { label: 'الرتب', text: 'المادة 2 — قانون هيئة الشرطة 109 لسنة 1971', url: 'https://fahmqanon.com/laws/109-1971/2' },
   { label: 'مواعيد التقديم', text: 'المصري اليوم، 11 يوليو 2026', url: 'https://www.almasryalyoum.com/news/details/4312839' }
 ];
+
+/* نسخة التطبيق — بتتغير مع كل تحديث */
+PA.VERSION = { version: '1.1.0', build: '2026-12-29.2' };

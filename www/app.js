@@ -371,6 +371,7 @@
         new Notification('تمرين النهاردة', { body: body });
       }
       scheduleReminder();
+  initUpdate();
     }, ms);
   }
 
@@ -480,6 +481,78 @@
   document.querySelectorAll('[data-go]').forEach(function (b) {
     b.addEventListener('click', function () { go(b.getAttribute('data-go')); });
   });
+
+  /* ---------------- تحديث التطبيق ---------------- */
+  function setUpdStatus(txt, color) {
+    var elx = el('updStatus');
+    if (!elx) return;
+    elx.textContent = txt || '';
+    elx.style.color = color || '';
+  }
+
+  function initUpdate() {
+    var v = A.VERSION || { version: '—', build: '' };
+    var line = el('verLine');
+    if (line) line.textContent = 'نسخة ' + v.version + ' · بناء ' + v.build;
+
+    var btn = el('btnUpdate');
+    if (!btn) return;
+
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      setUpdStatus('بيدور على تحديث…', 'var(--gold-lite)');
+
+      var hasSW = ('serviceWorker' in navigator);
+
+      Promise.resolve()
+        .then(function () {
+          return fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.json(); })
+            .catch(function () { return null; });
+        })
+        .then(function (remote) {
+          var hasNew = !!(remote && remote.build && remote.build !== v.build);
+          var p2 = hasSW
+            ? navigator.serviceWorker.getRegistration().then(function (reg) {
+                if (!reg) return null;
+                return reg.update().then(function () {
+                  if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+                  return reg;
+                }).catch(function () { return reg; });
+              }).catch(function () { return null; })
+            : Promise.resolve(null);
+          return p2.then(function () { return hasNew; });
+        })
+        .then(function (hasNew) {
+          var clear = ('caches' in window)
+            ? caches.keys().then(function (ks) {
+                return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+              }).catch(function () {})
+            : Promise.resolve();
+          return clear.then(function () { return hasNew; });
+        })
+        .then(function (hasNew) {
+          if (!hasSW) {
+            setUpdStatus('انت على نسخة التطبيق المثبتة — التحديث بييجي مع نسخة جديدة من الملف.', 'var(--muted)');
+            btn.disabled = false;
+            return;
+          }
+          if (hasNew) {
+            setUpdStatus('فيه نسخة جديدة واتحدثت — بيعيد التحميل…', 'var(--gold-lite)');
+            setTimeout(function () {
+              location.replace(location.pathname + '?u=' + Date.now());
+            }, 900);
+          } else {
+            setUpdStatus('التطبيق محدّث ✔', '#8fd9c0');
+            btn.disabled = false;
+          }
+        })
+        .catch(function () {
+          setUpdStatus('مش قادر أتأكد من التحديث دلوقتي. جرّب تاني.', '#e8a0a0');
+          btn.disabled = false;
+        });
+    });
+  }
 
   /* ---------------- boot ---------------- */
   function renderAll() {
