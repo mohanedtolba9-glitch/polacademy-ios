@@ -1,0 +1,8 @@
+{
+  "appId": "com.mohaned.polacademy",
+  "appName": "كلية الشرطة",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "always"
+  }
+}
