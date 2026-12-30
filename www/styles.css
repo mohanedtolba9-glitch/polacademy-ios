@@ -446,47 +446,27 @@ body{font-size:16px;line-height:1.72;--muted:#9aa7bd}
 .netbar.show{transform:translate3d(-50%,0,0);opacity:1}
 @media (prefers-reduced-motion: reduce){.netbar{transition:none}}
 
-/* ================= رسومات التمارين المتحركة ================= */
-.an-svg{display:block;width:100%;height:100%;color:#e8cd7d;overflow:visible}
-.an-ground{stroke:currentColor}
-.an-arrow{opacity:.75;animation:anArrow 1.6s ease-in-out infinite}
-@keyframes anArrow{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:.9;transform:translateY(-3px)}}
-
-.an-pushup .an-body{animation:anPush 2.4s ease-in-out infinite}
-.an-pushup .an-arm{transform-box:view-box;transform-origin:70px 81px;animation:anPushArm 2.4s ease-in-out infinite}
-@keyframes anPush{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
-@keyframes anPushArm{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.6)}}
-
-.an-situp .an-torso{transform-box:view-box;transform-origin:48px 76px;animation:anSit 2.8s ease-in-out infinite}
-@keyframes anSit{0%,10%{transform:rotate(0)}45%,65%{transform:rotate(-62deg)}92%,100%{transform:rotate(0)}}
-
-.an-pullup .an-body{animation:anPull 2.6s ease-in-out infinite}
-.an-pullup .an-arm{transform-box:view-box;transform-origin:50px 18px;animation:anPullArm 2.6s ease-in-out infinite}
-@keyframes anPull{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes anPullArm{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.7)}}
-
-.an-squat .an-fig{animation:anSquat 2.6s ease-in-out infinite}
-@keyframes anSquat{0%,100%{transform:translateY(0)}50%{transform:translateY(11px)}}
-
-.an-plank .an-fig{animation:anPlank 3.2s ease-in-out infinite}
-@keyframes anPlank{0%,100%{transform:translateY(0)}50%{transform:translateY(2.6px)}}
-
-.an-run .an-leg,.an-run .an-arm{transform-box:view-box}
-.an-run .an-leg-a{transform-origin:50px 58px;animation:anLegA .9s ease-in-out infinite alternate}
-.an-run .an-leg-b{transform-origin:50px 58px;animation:anLegB .9s ease-in-out infinite alternate}
-.an-run .an-arm-a{transform-origin:53px 38px;animation:anLegB .9s ease-in-out infinite alternate}
-.an-run .an-arm-b{transform-origin:53px 38px;animation:anLegA .9s ease-in-out infinite alternate}
-@keyframes anLegA{from{transform:rotate(-24deg)}to{transform:rotate(22deg)}}
-@keyframes anLegB{from{transform:rotate(22deg)}to{transform:rotate(-24deg)}}
-
-.an-jump .an-fig{animation:anJump 1.9s cubic-bezier(.3,.7,.4,1) infinite}
-@keyframes anJump{0%,100%{transform:translateY(0) scaleY(1)}20%{transform:translateY(2px) scaleY(.94)}55%{transform:translateY(-17px) scaleY(1.02)}80%{transform:translateY(0) scaleY(.97)}}
-
-.an-stretch .an-torso{transform-box:view-box;transform-origin:50px 58px;animation:anStretch 3.2s ease-in-out infinite}
-@keyframes anStretch{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
-
+/* ================= رسومات التمارين (هيكل بشري بمفاصل) ================= */
+.an-svg{display:block;width:100%;height:100%;overflow:visible}
+.an-seg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.an-head{fill:#e8cd7d;stroke:none}
+.an-joint{fill:#0d1524;stroke:#e8cd7d;stroke-width:1.1}
+.an-ground{stroke:#e8cd7d;opacity:.2;stroke-width:1.4;stroke-linecap:round}
+.an-bar{stroke:#e8cd7d;opacity:.8;stroke-width:3.2;stroke-linecap:round}
+.an-shadow{fill:#000;opacity:.28}
+.an-far{opacity:.36}
+.an-arrow path,.an-arrow circle{stroke:#e8cd7d;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+.an-arrow{animation:anArrowPulse 1.6s ease-in-out infinite}
+.an-arrow-down{animation-name:anArrowPulse,anArrowDown}
+.an-arrow-up{animation-name:anArrowPulse,anArrowUp}
+.an-arrow-right{animation-name:anArrowPulse,anArrowRight}
+.an-arrow-down,.an-arrow-up,.an-arrow-right{animation-duration:1.6s,1.6s}
+@keyframes anArrowPulse{0%,100%{opacity:.35}50%{opacity:.95}}
+@keyframes anArrowDown{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes anArrowUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes anArrowRight{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 @media (prefers-reduced-motion: reduce){
-  .an-svg *{animation:none !important}
+  .an-arrow{animation:none}
 }
 
 /* ================= مكوّنات الرئيسية الجديدة ================= */
@@ -583,3 +563,32 @@ body.player-open{overflow:hidden}
 .pl-g-block b{display:block;color:#e8cd7d;font-size:11.5px;margin-bottom:3px}
 .pl-g-block ul{margin:0;padding-inline-start:18px;line-height:1.65}
 .pl-g-note{margin-top:10px;font-size:10.5px;color:#7d8aa2;line-height:1.6}
+
+/* صورة واقعية ثابتة لكل تمرين */
+.pl-poster{margin-top:10px;width:100%;max-width:320px;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(201,162,39,.25);background:#0d1524;position:relative}
+.pl-poster img{display:block;width:100%;height:150px;object-fit:cover;object-position:center 55%}
+.pl-poster span{position:absolute;bottom:6px;right:8px;font-size:10px;color:#e8cd7d;
+  background:rgba(8,13,22,.72);padding:2px 7px;border-radius:99px}
+.ex-poster{width:100%;border-radius:12px;overflow:hidden;margin:8px 0 2px;border:1px solid rgba(201,162,39,.18)}
+.ex-poster img{display:block;width:100%;height:110px;object-fit:cover;object-position:center 58%}
+
+/* مشغّل 3D */
+.pl-3d{width:100%;height:230px;max-width:340px;margin:2px auto 6px;border-radius:16px;overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 0%,#101a2c 0%,#070b14 75%);border:1px solid rgba(201,162,39,.18);touch-action:none}
+.rig-canvas{display:block;width:100%;height:100%}
+.pl-controls{display:flex;gap:8px;justify-content:center;margin:2px 0 4px}
+.pl-chip{background:rgba(255,255,255,.05);border:1px solid var(--line);color:#c9d4e6;font-family:inherit;
+  font-size:11.5px;padding:7px 12px;border-radius:99px;min-height:36px}
+.pl-chip:active{background:rgba(201,162,39,.15)}
+.pl-g-poster{border-radius:10px;overflow:hidden;margin:8px 0 4px;border:1px solid rgba(201,162,39,.18)}
+.pl-g-poster img{display:block;width:100%;height:120px;object-fit:cover;object-position:center 58%}
+@media (max-width:360px){.pl-3d{height:200px}}
+
+/* شارة العضلة المستهدفة على مجسم التمرين */
+.pl-3d{position:relative}
+.rig-muscle-label{position:absolute;top:10px;left:10px;z-index:3;
+  background:rgba(8,13,23,.78);border:1px solid rgba(201,162,39,.55);border-radius:999px;
+  padding:5px 11px;font-size:12px;font-weight:700;color:#f0d68f;letter-spacing:.2px;
+  backdrop-filter:blur(4px);pointer-events:none;max-width:78%}
+.rig-canvas{display:block;width:100%;height:100%}

@@ -1,5 +1,5 @@
-var V = '2026-12-29.15';           // bump together with PA.VERSION.build
-var CACHE = 'pa-v15';
+var V = '2026-12-29.61';           // bump together with PA.VERSION.build
+var CACHE = 'pa-v61';
 
 var CORE = [
   './',
@@ -15,13 +15,21 @@ var CORE = [
   'fonts/cairo-arabic-800.woff2',
   'fonts/cairo-latin-400.woff2',
   'fonts/cairo-latin-600.woff2',
-  'fonts/cairo-latin-800.woff2'
+  'fonts/cairo-latin-800.woff2',
+  'js/vendor/three.min.js',
+  'js/vendor/OrbitControls.js',
+  'js/vendor/GLTFLoader.js',
+  'js/vendor/DRACOLoader.js',
+  'js/vendor/draco/draco_wasm_wrapper.js',
+  'models/anat.glb',
+  'models/anat.json',
+  'models/clips.json'
 ];
 
 // Versioned assets: the URL changes on every build, so a stale copy can never be served.
 var VERSIONED = ['styles.css', 'fonts.css', 'exercises.js', 'data.js',
   'js/anim.js', 'js/ui.js', 'js/core.js', 'js/home.js', 'js/fit.js', 'js/guide.js',
-  'js/news.js', 'js/about.js', 'js/player.js', 'js/app.js'];
+  'js/news.js', 'js/about.js', 'js/rig3d.js', 'js/player.js', 'js/app.js'];
 var ASSETS = CORE.concat(VERSIONED.map(function (f) { return f + '?v=' + V; }));
 
 // Data that must always come from the network first, with the cache as the offline fallback.

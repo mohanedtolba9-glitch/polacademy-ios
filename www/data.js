@@ -340,7 +340,8 @@ PA.SOURCES = [
   { label: 'الطول 170 سم والحد الأدنى 65% والسن', text: 'إعلان شروط الالتحاق 2026–2027 — بوابة الأهرام، 17 يوليو 2026', url: 'https://gate.ahram.org.eg/News/5812203.aspx' },
   { label: 'حد 65% للثانوية والأزهرية', text: 'الدستور، 21 يوليو 2026', url: 'https://www.dostor.org/5642588' },
   { label: 'الرتب', text: 'المادة 2 — قانون هيئة الشرطة 109 لسنة 1971', url: 'https://fahmqanon.com/laws/109-1971/2' },
-  { label: 'مواعيد التقديم', text: 'المصري اليوم، 11 يوليو 2026', url: 'https://www.almasryalyoum.com/news/details/4312839' }
+  { label: 'مواعيد التقديم', text: 'المصري اليوم، 11 يوليو 2026', url: 'https://www.almasryalyoum.com/news/details/4312839' },
+  { label: 'المجسم التشريحي للتمارين', text: 'human-muscle-rig 1.2.0 — Robin Neubauer، رخصة CC BY 4.0، ومبني على BodyParts3D © Database Center for Life Science برخصة CC BY 4.0', url: 'https://github.com/robin38n/human-muscle-rig' }
 ];
 
 /* نسخة التطبيق — بتتغير مع كل تحديث */
@@ -403,4 +404,4 @@ PA.MOTIVATION_V2 = {
   ]
 };
 
-PA.VERSION = { version: '1.2.0', build: '2026-12-29.15' };
+PA.VERSION = { version: '1.3.0', build: '2026-12-29.61' };
